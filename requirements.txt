@@ -1,0 +1,27 @@
+# Install torch, mmcv-full and mmdet3d first; see README.md.
+mmdet==2.14.0
+mmsegmentation==0.14.1
+timm==0.6.13
+nuscenes-devkit==1.1.9
+lyft_dataset_sdk==0.0.8
+numpy==1.19.5
+numba==0.48.0
+llvmlite==0.31.0
+networkx==2.2
+trimesh==2.35.39
+scikit-image==0.19.3
+scipy==1.7.3
+pandas==1.4.4
+matplotlib==3.5.3
+shapely==1.8.5.post1
+pillow==9.5.0
+yapf==0.40.1
+setuptools==59.5.0
+similaritymeasures
+plyfile
+einops
+tensorboard
+# tools/planning_qa/query_vlm.py
+openai>=1.0
+# tests
+pytest
