@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FASIONAD: Fast and Slow Planning for Autonomous Driving</title>
+<meta name="description" content="FASIONAD pairs a fast end-to-end planner with a vision-language model that is consulted only when the plan is uncertain. Papers, code and results for FASIONAD and FASIONAD++.">
+<link rel="canonical" href="https://curryqka.github.io/FASIONAD-Official/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FASIONAD: Fast and Slow Planning for Autonomous Driving">
+<meta property="og:description" content="FASIONAD pairs a fast end-to-end planner with a vision-language model that is consulted only when the plan is uncertain. Papers, code and results for FASIONAD and FASIONAD++.">
+<meta property="og:url" content="https://curryqka.github.io/FASIONAD-Official/">
+<meta property="og:image" content="https://curryqka.github.io/FASIONAD-Official/static/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M11 25V8h11M11 16h8' stroke='%23fff' stroke-width='3.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root { --ink:#1c1f24; --muted:#5b6472; --line:#e6e8ec; --paper:#fff; --tint:#f6f7f9; --radius:14px; color-scheme:light; --accent:#0f766e; --edge:#bfe0db; --wash:#eef8f6; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .btn { transition:none !important; } }
+  body { margin:0; background:var(--paper); color:var(--ink);
+    font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-underline-offset:3px; }
+  main a:not(.btn) { color:var(--accent); }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+  html[data-lang="en"] .zh, html[data-lang="zh"] .en { display:none !important; }
+  .lang { position:fixed; top:14px; right:16px; z-index:10; display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:rgba(255,255,255,.94); font-size:13px; }
+  .lang button { border:0; background:transparent; padding:6px 12px; cursor:pointer; color:var(--muted); font:inherit; }
+  .lang button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+
+  header.wrap { padding-top:72px; padding-bottom:28px; text-align:center; }
+  .venue { display:inline-block; font-size:13px; font-weight:600; letter-spacing:.03em; color:var(--accent); border:1px solid var(--edge); background:var(--wash); padding:3px 12px; border-radius:999px; }
+  h1 { font-size:clamp(40px,7vw,64px); line-height:1.05; margin:18px 0 10px; letter-spacing:-.02em; font-weight:800; }
+  h1 .hl { color:var(--accent); }
+  .subtitle { font-size:clamp(18px,2.4vw,22px); color:#2f3540; max-width:780px; margin:0 auto; line-height:1.45; text-wrap:balance; }
+  .authors { margin:26px auto 6px; max-width:860px; font-size:16px; line-height:1.75; }
+  .authors span { white-space:nowrap; margin:0 5px; }
+  .authors sup, .affil sup { color:var(--muted); font-size:11px; margin-left:1px; line-height:0; }
+  .affil { color:var(--muted); font-size:14.5px; margin:6px auto 0; max-width:860px; }
+  .affil > span { display:inline-block; margin:0 8px; }
+  .links { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:28px 0 0; }
+  .btn { display:inline-flex; align-items:center; padding:9px 18px; background:var(--ink); color:#fff; text-decoration:none; border-radius:999px; font-size:15px; font-weight:500; transition:background .12s ease; }
+  .btn:hover { background:var(--accent); }
+
+  figure { margin:0; }
+  figcaption { color:var(--muted); font-size:14.5px; margin-top:12px; text-align:center; line-height:1.55; }
+  .teaser { margin:36px auto 0; }
+  .card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
+  .zoom { display:block; cursor:zoom-in; }
+  .card img, .card video { display:block; width:100%; height:auto; margin:0 auto; }
+  .stage { background:#0b0f14; border-radius:var(--radius); overflow:hidden; }
+  .stage video { display:block; width:100%; height:auto; }
+
+  section { padding:56px 0 8px; }
+  h2 { font-size:26px; margin:0 0 18px; letter-spacing:-.01em; font-weight:750; display:flex; align-items:center; gap:12px; line-height:1.25; }
+  h2::before { content:""; flex:none; width:6px; height:26px; border-radius:3px; background:var(--accent); }
+  h3 { font-size:18px; margin:0 0 6px; line-height:1.35; }
+  p { margin:0 0 14px; }
+  .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; margin-top:28px; }
+  .grid3 p { font-size:15.5px; margin:0; }
+  .stack > * + * { margin-top:28px; }
+
+  .facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin:36px 0 0; padding:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .facts > div { padding:18px 16px; }
+  .facts > div + div { border-left:1px solid var(--line); }
+  .facts dt { font-size:23px; font-weight:750; font-variant-numeric:tabular-nums; letter-spacing:-.01em; white-space:nowrap; }
+  .facts dt i { font-style:normal; color:#9aa1ab; font-weight:600; }
+  .facts dd { margin:4px 0 0; color:var(--muted); font-size:14px; line-height:1.5; }
+
+  pre { background:var(--tint); border:1px solid var(--line); border-radius:10px; padding:16px 18px; overflow-x:auto; font-size:13.5px; line-height:1.6; margin:0; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; font-size:.9em; }
+  pre code { font-size:1em; }
+  .code-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:22px 0 8px; font-weight:600; font-size:15px; }
+  .copy { border:1px solid var(--line); background:#fff; border-radius:8px; padding:4px 12px; font:inherit; font-size:13px; font-weight:400; cursor:pointer; color:var(--muted); }
+  .copy:hover { color:var(--ink); border-color:#cfd3da; }
+
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px; }
+  .tab { border:1px solid var(--line); background:#fff; color:var(--muted); border-radius:999px; padding:6px 14px; font:inherit; font-size:14px; cursor:pointer; }
+  .tab:hover { color:var(--ink); border-color:#cfd3da; }
+  .tab[aria-selected="true"] { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .panel[hidden] { display:none; }
+  .tbl { overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums; }
+  th, td { padding:7px 12px; text-align:center; white-space:nowrap; }
+  thead th { white-space:normal; vertical-align:bottom; line-height:1.4; }
+  th:first-child, td:first-child { text-align:left; }
+  thead th { background:var(--tint); color:#3a414d; font-weight:600; border-bottom:1px solid var(--line); }
+  tbody tr + tr td { border-top:1px solid #f0f1f4; }
+  tbody tr.sep td { border-top:1px solid #cfd3da; }
+  tbody td b { font-weight:750; }
+  tr.ours td { background:var(--wash); }
+  tr.ours td:first-child { color:var(--accent); font-weight:650; }
+  table.text td { white-space:normal; text-align:left; vertical-align:top; line-height:1.55; font-size:14.5px; }
+  table.text th { text-align:left; }
+  table.text td:first-child { white-space:nowrap; font-weight:600; }
+  .tnote { color:var(--muted); font-size:13.5px; margin:10px 2px 0; line-height:1.55; }
+  .note { color:var(--muted); font-size:15px; }
+
+  footer.wrap { margin:64px auto 0; padding-top:26px; padding-bottom:40px; border-top:1px solid var(--line); color:var(--muted); font-size:13.5px; text-align:center; }
+  @media (max-width:760px) {
+    header.wrap { padding-top:64px; }
+    .grid2, .grid3 { grid-template-columns:minmax(0,1fr); }
+    .grid3 { gap:20px; }
+    .facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .facts > div:nth-child(3) { border-left:0; }
+    .facts > div:nth-child(n+3) { border-top:1px solid var(--line); }
+    .facts dt { font-size:20px; }
+    .facts > div { padding:14px 12px; }
+    .card { padding:10px; }
+  }
+
+  .case { border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; }
+  .case .pics { background:var(--tint); display:grid; gap:4px; height:220px; }
+  .case .pics.n2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .case .pics img { display:block; width:100%; height:100%; object-fit:contain; min-height:0; }
+  .case .body { padding:16px 18px 18px; }
+  .case .src { margin:0 0 4px; font-size:13px; color:var(--muted); font-weight:600; }
+  .case .q { margin:0 0 12px; font-weight:600; line-height:1.45; font-size:16px; }
+  .case dl { margin:0; font-size:14.5px; }
+  .case dl > div { display:grid; grid-template-columns:108px minmax(0,1fr); gap:10px; padding:6px 8px; border-radius:6px; line-height:1.5; }
+  .case dt { color:var(--muted); }
+  .case dd { margin:0; font-variant-numeric:tabular-nums; }
+  .case .our { background:var(--wash); font-weight:600; }
+  .case .our dt { color:var(--accent); }
+  @media (max-width:760px) { .case .pics { height:190px; } }
+
+  .cap { font-weight:600; font-size:15px; margin:0 0 8px; }
+  .parts { margin-top:28px; gap:24px 36px; }
+  .parts p { font-size:15.5px; margin:0; }
+  h3.sub { margin-top:36px; }
+  .chips { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .chips li { background:var(--wash); border:1px solid var(--edge); border-radius:999px; padding:4px 14px; font-size:14.5px; }
+  .cases { gap:18px; margin-top:0; }
+  .case .pics.one { height:auto; background:none; }
+  .case .pics.one img { height:auto; }
+  .case .q { margin-bottom:8px; }
+  .case dl > div { grid-template-columns:78px minmax(0,1fr); padding:4px 0; }
+  table.text td.w { white-space:normal; width:46%; }
+  .papers { gap:18px; }
+  .paper { border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; }
+  .paper .tag { margin:0 0 6px; color:var(--accent); font-weight:650; font-size:14px; }
+  .paper h3 { font-size:17px; margin-bottom:12px; }
+  .paper h3 a { color:var(--ink) !important; text-decoration:none; }
+  .paper h3 a:hover { text-decoration:underline; }
+  .paper .who { font-size:14.5px; line-height:1.7; margin-bottom:10px; }
+  .paper .who > span { display:inline-block; margin-right:7px; }
+  .paper .where { font-size:13px; color:var(--muted); margin:0 0 4px; line-height:1.55; }
+  .paper .where > span { display:inline-block; margin-right:8px; }
+  .paper .where .en, .paper .where .zh { display:inline; }
+  .paper sup { color:var(--muted); font-size:10.5px; line-height:0; margin-left:1px; }
+
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-set="en" aria-pressed="true">EN</button>
+  <button type="button" data-set="zh" aria-pressed="false">中文</button>
+</div>
+<header class="wrap">
+  <span class="venue">arXiv 2411.18013 · 2503.08162</span>
+  <h1><span class="hl">FASION</span>AD</h1>
+  <p class="subtitle"><span class="en">Fast and slow planning for autonomous driving with adaptive feedback</span><span class="zh">带自适应反馈的快慢结合自动驾驶规划</span></p>
+  <nav class="links">
+    <a class="btn" href="https://arxiv.org/abs/2411.18013"><span class="en">FASIONAD paper</span><span class="zh">FASIONAD 论文</span></a>
+    <a class="btn" href="https://arxiv.org/abs/2503.08162"><span class="en">FASIONAD++ paper</span><span class="zh">FASIONAD++ 论文</span></a>
+    <a class="btn" href="https://github.com/curryqka/FASIONAD-Official"><span class="en">Code</span><span class="zh">代码</span></a>
+    <a class="btn" href="#citation"><span class="en">Citation</span><span class="zh">引用</span></a>
+  </nav>
+</header>
+<main class="wrap">
+
+<dl class="facts">
+<div><dt><i>0.74 →</i> 0.69 m</dt><dd><span class="en">average L2 error on nuScenes, from GenAD to FASIONAD with GenAD</span><span class="zh">nuScenes 平均 L2 误差，从 GenAD 到基于 GenAD 的 FASIONAD</span></dd></div>
+<div><dt><i>0.25 →</i> 0.18%</dt><dd><span class="en">average collision rate in the same comparison</span><span class="zh">同一对比下的平均碰撞率</span></dd></div>
+<div><dt><i>23.08 →</i> 8.74%</dt><dd><span class="en">share of VLM calls, from asynchronous calls to the uncertainty switch</span><span class="zh">VLM 调用比例，从异步调用到按不确定性切换</span></dd></div>
+<div><dt>64.83%</dt><dd><span class="en">driving score on Town05 Short, closed loop; VAD reaches 64.29%</span><span class="zh">Town05 Short 闭环驾驶得分；VAD 为 64.29%</span></dd></div>
+</dl>
+  <section id="overview"><h2><span class="en">Overview</span><span class="zh">概述</span></h2>
+    <div class="en"><p>End-to-end planners are fast but struggle with rare situations. Vision–language models (VLMs) can reason about those situations, but they are too slow to run on every frame. FASIONAD combines the two. A fast planner proposes several trajectories and scores each of them. The VLM is asked only when the best score is low or the scores disagree.</p><p>The VLM does not output a trajectory. It answers yes/no questions about the scene and the plan, and recommends a speed and a direction. These answers go back into the planner, which then decodes the trajectory again.</p></div>
+    <div class="zh"><p>端到端规划器速度快，但难以应对少见的场景。视觉语言模型（VLM）能够推理这类场景，却慢到无法逐帧运行。FASIONAD 把两者结合起来：快系统给出多条候选轨迹并逐条打分，只有最高分偏低或各候选得分分歧较大时，才去询问 VLM。</p><p>VLM 不直接输出轨迹。它回答关于场景和规划的是非题，并建议速度和方向。这些回答送回规划器，由规划器重新解码轨迹。</p></div>
+  </section>
+
+  <section id="method"><h2><span class="en">Method</span><span class="zh">方法</span></h2>
+    <figure><div class="card"><a class="zoom" href="static/images/framework.png"><img src="static/images/framework.png" width="1600" height="691" alt="FASIONAD framework: the fast system plans and scores trajectories, uncertainty decides whether the VLM is called, and its answers update the tokens"></a></div>
+      <figcaption><span class="en">Framework, from Fig. 2 of FASIONAD++.</span><span class="zh">整体框架，来自 FASIONAD++ 图 2。</span></figcaption></figure>
+    <div class="grid2 parts">
+      <div><h3><span class="en">Reward and uncertainty</span><span class="zh">奖励与不确定性</span></h3><p><span class="en">Each candidate gets a reward for safety, comfort, efficiency and economy. A Laplace distribution over the rewards gives the uncertainty. The fast plan is used when its reward is high and the uncertainty is low.</span><span class="zh">每条候选轨迹按安全、舒适、效率和经济性得到奖励。对奖励建立拉普拉斯分布，得到不确定性。奖励高且不确定性低时，直接采用快系统的规划。</span></p></div>
+      <div><h3><span class="en">Visual and BEV prompts</span><span class="zh">视觉提示与 BEV 提示</span></h3><p><span class="en">The planned trajectory is drawn on the front-view image. A text prompt lists the positions and motion of the ego vehicle and nearby agents in bird’s-eye view.</span><span class="zh">把规划轨迹画在前视图像上，再用文字列出自车和周围目标在俯视坐标系中的位置与运动。</span></p></div>
+      <div><h3><span class="en">Information bottleneck</span><span class="zh">信息瓶颈</span></h3><p><span class="en">A compact variable is trained to predict the planning state given by the VLM. This keeps the scene information that matters for planning and removes the rest.</span><span class="zh">训练一个紧凑的隐变量去预测 VLM 给出的规划状态，保留与规划有关的场景信息，去掉其余部分。</span></p></div>
+      <div><h3><span class="en">High-level action guidance</span><span class="zh">高层动作引导</span></h3><p><span class="en">The recommended speed and direction are turned into learnable embeddings. The ego token reads them through cross-attention.</span><span class="zh">把建议的速度和方向转成可学习的嵌入，自车 token 通过交叉注意力读取。</span></p></div>
+    </div>
+    <h3 class="sub"><span class="en">The planning state</span><span class="zh">规划状态</span></h3>
+    <p class="note"><span class="en">The VLM answers nine yes/no questions. The answers form a binary vector.</span><span class="zh">VLM 回答九个是非题，答案组成一个二值向量。</span></p>
+<ul class="chips"><li><span class="en">Traffic light</span><span class="zh">有信号灯</span></li><li><span class="en">Red light</span><span class="zh">红灯</span></li><li><span class="en">Intersection</span><span class="zh">有路口</span></li><li><span class="en">Pedestrian crossing</span><span class="zh">有人行横道</span></li><li><span class="en">Obstacle</span><span class="zh">有障碍物</span></li><li><span class="en">Vehicles of interest</span><span class="zh">有需关注的车辆</span></li><li><span class="en">Lane violation</span><span class="zh">偏离车道</span></li><li><span class="en">Smooth trajectory</span><span class="zh">轨迹平顺</span></li><li><span class="en">Safe trajectory</span><span class="zh">轨迹安全</span></li></ul>
+  </section>
+
+  <section id="results"><h2><span class="en">Results</span><span class="zh">实验结果</span></h2>
+<div class="tabs" role="tablist">
+<button type="button" class="tab" role="tab" id="t-nus" aria-controls="p-nus" aria-selected="true" tabindex="0">nuScenes</button>
+<button type="button" class="tab" role="tab" id="t-town" aria-controls="p-town" aria-selected="false" tabindex="-1"><span class="en">Town05 Short</span><span class="zh">Town05 Short</span></button>
+<button type="button" class="tab" role="tab" id="t-b2d" aria-controls="p-b2d" aria-selected="false" tabindex="-1">Bench2Drive</button>
+<button type="button" class="tab" role="tab" id="t-abl" aria-controls="p-abl" aria-selected="false" tabindex="-1"><span class="en">Feedback</span><span class="zh">反馈模块</span></button>
+<button type="button" class="tab" role="tab" id="t-sw" aria-controls="p-sw" aria-selected="false" tabindex="-1"><span class="en">Switch</span><span class="zh">快慢切换</span></button>
+<button type="button" class="tab" role="tab" id="t-vlm" aria-controls="p-vlm" aria-selected="false" tabindex="-1"><span class="en">VLM answers</span><span class="zh">VLM 问答</span></button>
+</div>
+<div class="panel" role="tabpanel" id="p-nus" aria-labelledby="t-nus">
+<p class="cap"><span class="en">Without ego status</span><span class="zh">不使用自车状态</span></p><div class="tbl" tabindex="0"><table><thead><tr><th scope="col"><span class="en">Method</span><span class="zh">方法</span></th><th scope="col"><span class="en">System</span><span class="zh">系统</span></th><th scope="col">L2 1s ↓</th><th scope="col">L2 2s ↓</th><th scope="col">L2 3s ↓</th><th scope="col"><span class="en">L2 avg (m)</span><span class="zh">L2 平均（m）</span> ↓</th><th scope="col"><span class="en">Col. 1s</span><span class="zh">碰撞 1s</span> ↓</th><th scope="col"><span class="en">Col. 2s</span><span class="zh">碰撞 2s</span> ↓</th><th scope="col"><span class="en">Col. 3s</span><span class="zh">碰撞 3s</span> ↓</th><th scope="col"><span class="en">Col. avg (%)</span><span class="zh">碰撞平均（%）</span> ↓</th><th scope="col">FPS ↑</th></tr></thead><tbody>
+<tr><td>IL (LiDAR)</td><td>–</td><td>0.44</td><td>1.15</td><td>2.47</td><td>1.35</td><td>0.08</td><td>0.27</td><td>1.95</td><td>0.77</td><td>–</td></tr>
+<tr><td>NMP (LiDAR)</td><td><span class="en">Fast</span><span class="zh">快</span></td><td>0.53</td><td>1.25</td><td>2.67</td><td>1.48</td><td>0.04</td><td>0.12</td><td>0.87</td><td>0.34</td><td>–</td></tr>
+<tr><td>FF (LiDAR)</td><td><span class="en">Fast</span><span class="zh">快</span></td><td>0.55</td><td>1.20</td><td>2.54</td><td>1.43</td><td>0.06</td><td>0.17</td><td>1.07</td><td>0.43</td><td>–</td></tr>
+<tr><td>EO (LiDAR)</td><td><span class="en">Fast</span><span class="zh">快</span></td><td>0.67</td><td>1.36</td><td>2.78</td><td>1.60</td><td>0.04</td><td><b>0.09</b></td><td>0.88</td><td>0.33</td><td>–</td></tr>
+<tr class="sep"><td>ST-P3</td><td><span class="en">Fast</span><span class="zh">快</span></td><td>1.33</td><td>2.11</td><td>2.90</td><td>2.11</td><td>0.23</td><td>0.62</td><td>1.27</td><td>0.71</td><td>1.6</td></tr>
+<tr><td>OccNet</td><td><span class="en">Fast</span><span class="zh">快</span></td><td>1.29</td><td>2.13</td><td>2.99</td><td>2.14</td><td>0.21</td><td>0.59</td><td>1.37</td><td>0.72</td><td>2.6</td></tr>
+<tr><td>UniAD</td><td><span class="en">Fast</span><span class="zh">快</span></td><td>0.48</td><td>0.96</td><td>1.65</td><td>1.03</td><td>0.05</td><td>0.17</td><td>0.71</td><td>0.31</td><td>1.8</td></tr>
+<tr class="sep"><td>Agent-Driver</td><td><span class="en">Slow</span><span class="zh">慢</span></td><td>0.22</td><td>0.65</td><td>1.34</td><td>0.74</td><td><b>0.02</b></td><td>0.13</td><td>0.48</td><td>0.21</td><td>–</td></tr>
+<tr class="sep"><td>VAD-Tiny</td><td><span class="en">Fast</span><span class="zh">快</span></td><td>0.60</td><td>1.23</td><td>2.06</td><td>1.30</td><td>0.31</td><td>0.53</td><td>1.33</td><td>0.72</td><td>6.9</td></tr>
+<tr><td>VAD-Base</td><td><span class="en">Fast</span><span class="zh">快</span></td><td>0.54</td><td>1.15</td><td>1.98</td><td>1.22</td><td>0.04</td><td>0.39</td><td>1.17</td><td>0.53</td><td>3.6</td></tr>
+<tr class="ours"><td>FASIONAD w/ VAD-Base</td><td><span class="en">Fast + slow</span><span class="zh">快 + 慢</span></td><td>0.41</td><td>0.95</td><td>1.62</td><td>0.99</td><td>0.03</td><td>0.15</td><td>0.62</td><td>0.27</td><td>3.9</td></tr>
+<tr><td>GenAD</td><td><span class="en">Fast</span><span class="zh">快</span></td><td>0.25</td><td>0.68</td><td>1.30</td><td>0.74</td><td>0.05</td><td>0.17</td><td>0.53</td><td>0.25</td><td>6.7</td></tr>
+<tr class="ours"><td>FASIONAD w/ GenAD</td><td><span class="en">Fast + slow</span><span class="zh">快 + 慢</span></td><td><b>0.19</b></td><td><b>0.62</b></td><td><b>1.25</b></td><td><b>0.69</b></td><td><b>0.02</b></td><td><b>0.09</b></td><td><b>0.44</b></td><td><b>0.18</b></td><td><b>7.0</b></td></tr>
+</tbody></table></div><p class="cap" style="margin-top:22px"><span class="en">With ego status as input (*)</span><span class="zh">使用自车状态作为输入（*）</span></p><div class="tbl" tabindex="0"><table><thead><tr><th scope="col"><span class="en">Method</span><span class="zh">方法</span></th><th scope="col"><span class="en">System</span><span class="zh">系统</span></th><th scope="col">L2 1s ↓</th><th scope="col">L2 2s ↓</th><th scope="col">L2 3s ↓</th><th scope="col"><span class="en">L2 avg (m)</span><span class="zh">L2 平均（m）</span> ↓</th><th scope="col"><span class="en">Col. 1s</span><span class="zh">碰撞 1s</span> ↓</th><th scope="col"><span class="en">Col. 2s</span><span class="zh">碰撞 2s</span> ↓</th><th scope="col"><span class="en">Col. 3s</span><span class="zh">碰撞 3s</span> ↓</th><th scope="col"><span class="en">Col. avg (%)</span><span class="zh">碰撞平均（%）</span> ↓</th><th scope="col">FPS ↑</th></tr></thead><tbody>
+<tr><td>DriveVLM*</td><td><span class="en">Fast + slow</span><span class="zh">快 + 慢</span></td><td>0.15</td><td>0.29</td><td>0.48</td><td>0.31</td><td><b>0.05</b></td><td><b>0.08</b></td><td>0.17</td><td>0.10</td><td>6.7</td></tr>
+<tr class="ours"><td>FASIONAD* w/ GenAD</td><td><span class="en">Fast + slow</span><span class="zh">快 + 慢</span></td><td><b>0.13</b></td><td><b>0.26</b></td><td><b>0.45</b></td><td><b>0.28</b></td><td><b>0.05</b></td><td><b>0.08</b></td><td><b>0.15</b></td><td><b>0.09</b></td><td><b>7.1</b></td></tr>
+</tbody></table></div><p class="tnote"><span class="en">FASIONAD++, Table I: open-loop planning on the validation set. Methods use cameras unless marked. Bold marks the best value in each column. The first paper lists GenAD at 0.91 m and 0.43%; the L2 and collision results of FASIONAD are the same in both papers.</span><span class="zh">FASIONAD++ 表 I：验证集开环规划。未注明的方法均使用相机。加粗为每列最优。第一篇论文中 GenAD 为 0.91 m 和 0.43%；FASIONAD 的 L2 和碰撞率在两篇论文中相同。</span></p>
+</div>
+<div class="panel" role="tabpanel" id="p-town" aria-labelledby="t-town" hidden>
+<div class="tbl" tabindex="0"><table><thead><tr><th scope="col"><span class="en">Method</span><span class="zh">方法</span></th><th scope="col"><span class="en">Input</span><span class="zh">输入</span></th><th scope="col"><span class="en">Driving score (%)</span><span class="zh">驾驶得分（%）</span> ↑</th><th scope="col"><span class="en">Route completion (%)</span><span class="zh">路线完成率（%）</span> ↑</th></tr></thead><tbody>
+<tr><td>CILRS</td><td><span class="en">Camera</span><span class="zh">相机</span></td><td>7.47</td><td>13.40</td></tr>
+<tr><td>LBC</td><td><span class="en">Camera</span><span class="zh">相机</span></td><td>30.97</td><td>55.01</td></tr>
+<tr><td>Transfuser</td><td><span class="en">Camera + LiDAR</span><span class="zh">相机 + 激光雷达</span></td><td>54.52</td><td>78.41</td></tr>
+<tr><td>ST-P3</td><td><span class="en">Camera</span><span class="zh">相机</span></td><td>55.14</td><td>86.74</td></tr>
+<tr><td>VAD</td><td><span class="en">Camera</span><span class="zh">相机</span></td><td>64.29</td><td>87.26</td></tr>
+<tr><td>Agent-Driver</td><td><span class="en">Camera</span><span class="zh">相机</span></td><td>64.31</td><td>87.31</td></tr>
+<tr class="ours sep"><td>FASIONAD w/ GenAD</td><td><span class="en">Camera</span><span class="zh">相机</span></td><td><b>64.83</b></td><td><b>89.04</b></td></tr>
+</tbody></table></div><p class="tnote"><span class="en">FASIONAD++, Table III: closed-loop driving in CARLA. A rule-based wrapper around the learned policy reduces infractions during testing.</span><span class="zh">FASIONAD++ 表 III：CARLA 闭环驾驶。测试时在学习策略外加了一层规则，用于减少违规。</span></p>
+</div>
+<div class="panel" role="tabpanel" id="p-b2d" aria-labelledby="t-b2d" hidden>
+<div class="tbl" tabindex="0"><table><thead><tr><th scope="col"><span class="en">Method</span><span class="zh">方法</span></th><th scope="col"><span class="en">L2 avg (m)</span><span class="zh">L2 平均（m）</span> ↓</th><th scope="col"><span class="en">Collision avg (%)</span><span class="zh">碰撞平均（%）</span> ↓</th></tr></thead><tbody>
+<tr><td>AD-MLP</td><td>3.64</td><td>–</td></tr>
+<tr><td>UniAD-Tiny</td><td>0.80</td><td>–</td></tr>
+<tr><td>UniAD-Base</td><td><b>0.73</b></td><td>–</td></tr>
+<tr><td>VAD</td><td>0.91</td><td>0.19</td></tr>
+<tr class="ours sep"><td>FASIONAD w/ VAD-Base</td><td>0.82</td><td><b>0.12</b></td></tr>
+</tbody></table></div><p class="tnote"><span class="en">FASIONAD++, Table II: open-loop evaluation. UniAD-Base has the lowest L2 error; FASIONAD improves on VAD in both metrics.</span><span class="zh">FASIONAD++ 表 II：开环评测。UniAD-Base 的 L2 误差最低；FASIONAD 的两项指标均优于 VAD。</span></p>
+</div>
+<div class="panel" role="tabpanel" id="p-abl" aria-labelledby="t-abl" hidden>
+<div class="tbl" tabindex="0"><table><thead><tr><th scope="col"><span class="en">Setting</span><span class="zh">设置</span></th><th scope="col">L2 1s ↓</th><th scope="col">L2 2s ↓</th><th scope="col">L2 3s ↓</th><th scope="col"><span class="en">L2 avg (m)</span><span class="zh">L2 平均（m）</span> ↓</th><th scope="col"><span class="en">Col. 1s</span><span class="zh">碰撞 1s</span> ↓</th><th scope="col"><span class="en">Col. 2s</span><span class="zh">碰撞 2s</span> ↓</th><th scope="col"><span class="en">Col. 3s</span><span class="zh">碰撞 3s</span> ↓</th><th scope="col"><span class="en">Col. avg (%)</span><span class="zh">碰撞平均（%）</span> ↓</th></tr></thead><tbody>
+<tr><td><span class="en">Information bottleneck only</span><span class="zh">仅信息瓶颈</span></td><td>0.23</td><td>0.66</td><td>1.34</td><td>0.74</td><td>0.03</td><td>0.12</td><td>0.47</td><td>0.21</td></tr>
+<tr><td><span class="en">Action guidance only</span><span class="zh">仅动作引导</span></td><td>0.24</td><td>0.68</td><td>1.37</td><td>0.77</td><td><b>0.02</b></td><td>0.10</td><td>0.45</td><td>0.19</td></tr>
+<tr class="ours"><td><span class="en">Both</span><span class="zh">两者都用</span></td><td><b>0.19</b></td><td><b>0.62</b></td><td><b>1.25</b></td><td><b>0.69</b></td><td><b>0.02</b></td><td><b>0.09</b></td><td><b>0.44</b></td><td><b>0.18</b></td></tr>
+</tbody></table></div><p class="cap" style="margin-top:22px"><span class="en">Prompts given to the VLM</span><span class="zh">给 VLM 的提示</span></p><div class="tbl" tabindex="0"><table><thead><tr><th scope="col"><span class="en">Prompt</span><span class="zh">提示方式</span></th><th scope="col">L2 1s ↓</th><th scope="col">L2 2s ↓</th><th scope="col">L2 3s ↓</th><th scope="col"><span class="en">L2 avg (m)</span><span class="zh">L2 平均（m）</span> ↓</th><th scope="col"><span class="en">Col. 1s</span><span class="zh">碰撞 1s</span> ↓</th><th scope="col"><span class="en">Col. 2s</span><span class="zh">碰撞 2s</span> ↓</th><th scope="col"><span class="en">Col. 3s</span><span class="zh">碰撞 3s</span> ↓</th><th scope="col"><span class="en">Col. avg (%)</span><span class="zh">碰撞平均（%）</span> ↓</th></tr></thead><tbody>
+<tr><td><span class="en">Simple</span><span class="zh">简单提示</span></td><td>0.31</td><td>0.71</td><td>1.38</td><td>0.80</td><td>0.05</td><td>0.16</td><td>0.74</td><td>0.32</td></tr>
+<tr><td>BEV</td><td>0.29</td><td>0.70</td><td>1.36</td><td>0.79</td><td>0.04</td><td>0.14</td><td>0.65</td><td>0.24</td></tr>
+<tr><td><span class="en">Visual</span><span class="zh">视觉提示</span></td><td>0.24</td><td>0.67</td><td>1.30</td><td>0.74</td><td><b>0.02</b></td><td>0.11</td><td>0.48</td><td>0.20</td></tr>
+<tr class="ours"><td><span class="en">Full</span><span class="zh">完整提示</span></td><td><b>0.19</b></td><td><b>0.62</b></td><td><b>1.25</b></td><td><b>0.69</b></td><td><b>0.02</b></td><td><b>0.09</b></td><td><b>0.44</b></td><td><b>0.18</b></td></tr>
+</tbody></table></div><p class="tnote"><span class="en">FASIONAD++, Tables V and VII, on nuScenes with GenAD and without ego status.</span><span class="zh">FASIONAD++ 表 V 和表 VII，在 nuScenes 上基于 GenAD 测试，不使用自车状态。</span></p>
+</div>
+<div class="panel" role="tabpanel" id="p-sw" aria-labelledby="t-sw" hidden>
+<div class="tbl" tabindex="0"><table><thead><tr><th scope="col"><span class="en">When the VLM is called</span><span class="zh">何时调用 VLM</span></th><th scope="col">L2 1s ↓</th><th scope="col">L2 2s ↓</th><th scope="col">L2 3s ↓</th><th scope="col"><span class="en">L2 avg (m)</span><span class="zh">L2 平均（m）</span> ↓</th><th scope="col"><span class="en">Col. 1s</span><span class="zh">碰撞 1s</span> ↓</th><th scope="col"><span class="en">Col. 2s</span><span class="zh">碰撞 2s</span> ↓</th><th scope="col"><span class="en">Col. 3s</span><span class="zh">碰撞 3s</span> ↓</th><th scope="col"><span class="en">Col. avg (%)</span><span class="zh">碰撞平均（%）</span> ↓</th><th scope="col"><span class="en">VLM calls (%)</span><span class="zh">VLM 调用比例（%）</span> ↓</th></tr></thead><tbody>
+<tr><td><span class="en">Asynchronously</span><span class="zh">异步调用</span></td><td><b>0.17</b></td><td><b>0.60</b></td><td><b>1.22</b></td><td><b>0.66</b></td><td><b>0.02</b></td><td><b>0.08</b></td><td>0.45</td><td><b>0.18</b></td><td>23.08</td></tr>
+<tr class="ours"><td><span class="en">On high uncertainty</span><span class="zh">不确定性高时调用</span></td><td>0.19</td><td>0.62</td><td>1.25</td><td>0.69</td><td><b>0.02</b></td><td>0.09</td><td><b>0.44</b></td><td><b>0.18</b></td><td><b>8.74</b></td></tr>
+</tbody></table></div><p class="tnote"><span class="en">FASIONAD++, Table VI. The switch reduces VLM calls by 62.13%. The average L2 error rises from 0.66 to 0.69 m and the average collision rate stays at 0.18%.</span><span class="zh">FASIONAD++ 表 VI。按不确定性切换使 VLM 调用减少 62.13%。平均 L2 误差从 0.66 m 升到 0.69 m，平均碰撞率保持 0.18%。</span></p>
+</div>
+<div class="panel" role="tabpanel" id="p-vlm" aria-labelledby="t-vlm" hidden>
+<div class="tbl" tabindex="0"><table><thead><tr><th scope="col"><span class="en">Standard prompts</span><span class="zh">普通提示</span></th><th scope="col"><span class="en">Planning state (%)</span><span class="zh">规划状态正确率（%）</span> ↑</th><th scope="col"><span class="en">Action (%)</span><span class="zh">高层动作正确率（%）</span> ↑</th><th scope="col">BLEU-4 ↑</th><th scope="col">CIDEr ↑</th><th scope="col">METEOR ↑</th></tr></thead><tbody>
+<tr><td>QwenVL</td><td>15.13</td><td>9.75</td><td>9.45</td><td>6.22</td><td>32.11</td></tr>
+<tr><td>InternVL</td><td><b>17.92</b></td><td><b>10.18</b></td><td><b>12.62</b></td><td><b>7.32</b></td><td><b>35.68</b></td></tr>
+<tr><td>Video-LLaVA</td><td>8.46</td><td>8.14</td><td>8.85</td><td>4.19</td><td>31.92</td></tr>
+</tbody></table></div><div style="height:18px"></div><div class="tbl" tabindex="0"><table><thead><tr><th scope="col"><span class="en">Planning-oriented questions</span><span class="zh">面向规划的问答</span></th><th scope="col"><span class="en">Planning state (%)</span><span class="zh">规划状态正确率（%）</span> ↑</th><th scope="col"><span class="en">Action (%)</span><span class="zh">高层动作正确率（%）</span> ↑</th><th scope="col">BLEU-4 ↑</th><th scope="col">CIDEr ↑</th><th scope="col">METEOR ↑</th></tr></thead><tbody>
+<tr><td>QwenVL</td><td>52.33</td><td>61.87</td><td>24.77</td><td>20.13</td><td>48.25</td></tr>
+<tr><td>InternVL</td><td><b>56.81</b></td><td>62.45</td><td>23.41</td><td><b>20.84</b></td><td>48.19</td></tr>
+<tr><td>Video-LLaVA</td><td>55.74</td><td><b>62.85</b></td><td><b>25.34</b></td><td>19.53</td><td><b>50.48</b></td></tr>
+</tbody></table></div><p class="tnote"><span class="en">FASIONAD++, Table IV: accuracy of the answers and quality of the explanations.</span><span class="zh">FASIONAD++ 表 IV：回答正确率与解释质量。</span></p>
+</div>
+  </section>
+
+  <section id="examples"><h2><span class="en">Examples</span><span class="zh">案例</span></h2>
+    <p class="note"><span class="en">Red is the plan of the fast system, blue the plan after feedback from the slow system.</span><span class="zh">红线是快系统的规划，蓝线是慢系统反馈之后的规划。</span></p>
+<div class="grid3 cases"><article class="case"><div class="pics one"><img src="static/images/case-bus.jpg" width="720" height="413" alt="Front view: the red fast plan runs into a white bus, the blue slow plan passes it on the right" loading="lazy"></div><div class="body"><p class="q"><span class="en">Bus ahead</span><span class="zh">前方有公交车</span></p><dl><div class="gt"><dt><span class="en">Speed</span><span class="zh">速度</span></dt><dd><span class="en">Decelerate</span><span class="zh">减速</span></dd></div><div class="gt"><dt><span class="en">Direction</span><span class="zh">方向</span></dt><dd><span class="en">Right</span><span class="zh">向右</span></dd></div><div class="gt"><dt><span class="en">Reason</span><span class="zh">理由</span></dt><dd><span class="en">A bus is stopping on the left, so the car has to yield.</span><span class="zh">左侧有公交车正在停靠，需要避让。</span></dd></div></dl></div></article><article class="case"><div class="pics one"><img src="static/images/case-left.jpg" width="720" height="411" alt="Front view of a road bending left with the red fast plan and the blue slow plan" loading="lazy"></div><div class="body"><p class="q"><span class="en">Left bend</span><span class="zh">左转路段</span></p><dl><div class="gt"><dt><span class="en">Speed</span><span class="zh">速度</span></dt><dd><span class="en">Decelerate</span><span class="zh">减速</span></dd></div><div class="gt"><dt><span class="en">Direction</span><span class="zh">方向</span></dt><dd><span class="en">Left</span><span class="zh">向左</span></dd></div><div class="gt"><dt><span class="en">Reason</span><span class="zh">理由</span></dt><dd><span class="en">The road turns left; slow down slightly.</span><span class="zh">道路向左转，略微减速。</span></dd></div></dl></div></article><article class="case"><div class="pics one"><img src="static/images/case-red.jpg" width="720" height="407" alt="Front view at a red light: the red fast plan reaches the stopped car, the blue slow plan ends earlier" loading="lazy"></div><div class="body"><p class="q"><span class="en">Red light</span><span class="zh">红灯路口</span></p><dl><div class="gt"><dt><span class="en">Speed</span><span class="zh">速度</span></dt><dd><span class="en">Stop</span><span class="zh">停车</span></dd></div><div class="gt"><dt><span class="en">Direction</span><span class="zh">方向</span></dt><dd><span class="en">Straight</span><span class="zh">直行</span></dd></div><div class="gt"><dt><span class="en">Reason</span><span class="zh">理由</span></dt><dd><span class="en">The light is red and the car ahead has stopped; keep a safe distance.</span><span class="zh">信号灯为红灯，前车已停，保持安全距离。</span></dd></div></dl></div></article></div>
+    <figure style="margin-top:32px"><div class="card"><a class="zoom" href="static/images/more.jpg"><img src="static/images/more.jpg" width="1326" height="1028" alt="Nine front-view scenes comparing fast and slow plans: going straight, turning left and turning right" loading="lazy"></a></div>
+      <figcaption><span class="en">More scenes: going straight, turning left and turning right. From Figs. 4 and 6 of the FASIONAD paper; answers are shortened.</span><span class="zh">更多场景：直行、左转和右转。来自 FASIONAD 论文图 4 和图 6，回答有删减。</span></figcaption></figure>
+  </section>
+
+  <section id="release"><h2><span class="en">Code</span><span class="zh">代码</span></h2>
+    <p><span class="en">The <a href="https://github.com/curryqka/FASIONAD-Official">repository</a> contains the nuScenes open-loop code on top of GenAD, under Apache-2.0. It is a corrected version of the research code. <b>The model has not been retrained with it, so the paper results are not yet reproduced, and no weights are released.</b></span><span class="zh"><a href="https://github.com/curryqka/FASIONAD-Official">仓库</a>包含基于 GenAD 的 nuScenes 开环代码，采用 Apache-2.0 许可。它是研究代码的修正版。<b>修正后尚未重新训练，因此还没有复现论文结果，也没有发布权重。</b></span></p>
+    <div class="tbl"><table class="text"><thead><tr><th scope="col"><span class="en">Included</span><span class="zh">包含</span></th><th scope="col"><span class="en">Not included</span><span class="zh">不包含</span></th></tr></thead><tbody>
+      <tr><td class="w"><span class="en">Fast system with candidate rewards</span><span class="zh">快系统与候选轨迹奖励</span></td><td><span class="en">VLM fine-tuning</span><span class="zh">VLM 微调</span></td></tr>
+      <tr><td class="w"><span class="en">Uncertainty switch and its calibration</span><span class="zh">不确定性切换与阈值标定</span></td><td><span class="en">FASIONAD on VAD-Base</span><span class="zh">基于 VAD-Base 的 FASIONAD</span></td></tr>
+      <tr><td class="w"><span class="en">Information bottleneck and action guidance</span><span class="zh">信息瓶颈与动作引导</span></td><td><span class="en">Closed-loop code; the license of Bench2DriveZoo does not allow modified versions to be shared</span><span class="zh">闭环代码；Bench2DriveZoo 的许可证不允许分享修改版</span></td></tr>
+      <tr><td class="w"><span class="en">Prompt export and VLM query, offline</span><span class="zh">提示导出与 VLM 调用，离线使用</span></td><td><span class="en">Trained weights and VLM annotations</span><span class="zh">训练好的权重与 VLM 标注</span></td></tr>
+    </tbody></table></div>
+    <div class="code-head"><span><span class="en">Train and evaluate the fast system</span><span class="zh">训练并评测快系统</span></span><button type="button" class="copy" data-copy="run"><span class="en">Copy</span><span class="zh">复制</span></button></div>
+<pre id="run"><code>git clone https://github.com/curryqka/FASIONAD-Official.git
+cd FASIONAD-Official
+# Set up the environment and nuScenes as described in README.md
+
+bash tools/dist_train.sh projects/configs/FASIONAD/fasionad_fast.py 8
+python tools/test.py projects/configs/FASIONAD/fasionad_fast.py \
+    work_dirs/fasionad_fast/latest.pth --launcher none --eval bbox</code></pre>
+  </section>
+
+  <section id="papers"><h2><span class="en">Papers</span><span class="zh">论文</span></h2>
+<div class="grid2 papers"><article class="paper"><p class="tag">FASIONAD · 2024</p><h3><a href="https://arxiv.org/abs/2411.18013">FAst and Slow FusION Thinking Systems for Human-Like Autonomous Driving with Adaptive Feedback</a></h3><p class="who"><span>Kangan Qian<sup>1,*</sup></span> <span>Zhikun Ma<sup>2,*</sup></span> <span>Yangfan He<sup>3,8,*</sup></span> <span>Ziang Luo<sup>1</sup></span> <span>Tianyu Shi<sup>4</sup></span> <span>Tianze Zhu<sup>1</sup></span> <span>Jiayin Li<sup>5</sup></span> <span>Jianhui Wang<sup>6</sup></span> <span>Ziyu Chen<sup>7</sup></span> <span>Xiao He<sup>7</sup></span> <span>Yining Shi<sup>1</sup></span> <span>Zheng Fu<sup>1</sup></span> <span>Xinyu Jiao<sup>1</sup></span> <span>Kun Jiang<sup>1</sup></span> <span>Diange Yang<sup>1</sup></span> <span>Takafumi Matsumaru<sup>2</sup></span></p><p class="where"><span><sup>1</sup><span class="en">Tsinghua University</span><span class="zh">清华大学</span></span> <span><sup>2</sup><span class="en">Waseda University</span><span class="zh">早稻田大学</span></span> <span><sup>3</sup><span class="en">University of Minnesota – Twin Cities</span><span class="zh">明尼苏达大学双城分校</span></span> <span><sup>4</sup><span class="en">University of Toronto</span><span class="zh">多伦多大学</span></span> <span><sup>5</sup><span class="en">Xiamen University Malaysia</span><span class="zh">厦门大学马来西亚分校</span></span> <span><sup>6</sup><span class="en">University of Electronic Science and Technology of China</span><span class="zh">电子科技大学</span></span> <span><sup>7</sup>AI2Robotics</span> <span><sup>8</sup>Henan Runtai Digital Technology Group</span></p><p class="where"><span class="en">* Equal contribution</span><span class="zh">* 同等贡献</span></p></article><article class="paper"><p class="tag">FASIONAD++ · 2025</p><h3><a href="https://arxiv.org/abs/2503.08162">Integrating High-Level Instruction and Information Bottleneck in FASt-Slow fusION Systems for Enhanced Safety in Autonomous Driving with Adaptive Feedback</a></h3><p class="who"><span>Kangan Qian<sup>1,*</sup></span> <span>Ziang Luo<sup>1,*</sup></span> <span>Sicong Jiang<sup>2</sup></span> <span>Zilin Huang<sup>3</sup></span> <span>Jinyu Miao<sup>1</sup></span> <span>Zhikun Ma<sup>4</sup></span> <span>Tianze Zhu<sup>1</sup></span> <span>Jiayin Li<sup>5</sup></span> <span>Yangfan He<sup>5</sup></span> <span>Zheng Fu<sup>1</sup></span> <span>Yining Shi<sup>1</sup></span> <span>Boyue Wang<sup>3</sup></span> <span>Hezhe Lin<sup>1</sup></span> <span>Ziyu Chen<sup>6,†</sup></span> <span>Jiangbo Yu<sup>2</sup></span> <span>Xinyu Jiao<sup>1</sup></span> <span>Mengmeng Yang<sup>1</sup></span> <span>Kun Jiang<sup>1,†</sup></span> <span>Diange Yang<sup>1,†</sup></span></p><p class="where"><span><sup>1</sup><span class="en">Tsinghua University</span><span class="zh">清华大学</span></span> <span><sup>2</sup><span class="en">McGill University</span><span class="zh">麦吉尔大学</span></span> <span><sup>3</sup><span class="en">University of Wisconsin–Madison</span><span class="zh">威斯康星大学麦迪逊分校</span></span> <span><sup>4</sup><span class="en">Waseda University</span><span class="zh">早稻田大学</span></span> <span><sup>5</sup><span class="en">University of Minnesota</span><span class="zh">明尼苏达大学</span></span> <span><sup>6</sup>AI2Robotics</span></p><p class="where"><span class="en">* Equal contribution</span><span class="zh">* 同等贡献</span> <span class="en">† Corresponding author</span><span class="zh">† 通讯作者</span></p></article></div>
+  </section>
+
+  <section id="citation"><h2><span class="en">Citation</span><span class="zh">引用</span></h2>
+    <div class="code-head"><span>BibTeX</span><button type="button" class="copy" data-copy="bib"><span class="en">Copy</span><span class="zh">复制</span></button></div>
+<pre id="bib"><code>@article{qian2024fasionad,
+  title={FASIONAD: FAst and Slow FusION Thinking Systems for Human-Like Autonomous Driving with Adaptive Feedback},
+  author={Qian, Kangan and Ma, Zhikun and He, Yangfan and Luo, Ziang and Shi, Tianyu and Zhu, Tianze and Li, Jiayin and Wang, Jianhui and Chen, Ziyu and He, Xiao and Shi, Yining and Fu, Zheng and Jiao, Xinyu and Jiang, Kun and Yang, Diange and Matsumaru, Takafumi},
+  journal={arXiv preprint arXiv:2411.18013},
+  year={2024}
+}
+
+@article{qian2025fasionadpp,
+  title={FASIONAD++: Integrating High-Level Instruction and Information Bottleneck in FASt-Slow fusION Systems for Enhanced Safety in Autonomous Driving with Adaptive Feedback},
+  author={Qian, Kangan and Luo, Ziang and Jiang, Sicong and Huang, Zilin and Miao, Jinyu and Ma, Zhikun and Zhu, Tianze and Li, Jiayin and He, Yangfan and Fu, Zheng and Shi, Yining and Wang, Boyue and Lin, Hezhe and Chen, Ziyu and Yu, Jiangbo and Jiao, Xinyu and Yang, Mengmeng and Jiang, Kun and Yang, Diange},
+  journal={arXiv preprint arXiv:2503.08162},
+  year={2025}
+}</code></pre>
+    <p class="note" style="margin-top:22px"><span class="en">Related projects: <a href="https://curryqka.github.io/AgentThink.github.io/">AgentThink</a> and <a href="https://curryqka.github.io/XEmbodied/">XEmbodied</a>.</span><span class="zh">相关项目：<a href="https://curryqka.github.io/AgentThink.github.io/">AgentThink</a> 与 <a href="https://curryqka.github.io/XEmbodied/">XEmbodied</a>。</span></p>
+  </section>
+</main>
+<footer class="wrap"><span class="en">Scene images come from the nuScenes dataset, whose own terms apply.</span><span class="zh">场景图片来自 nuScenes 数据集，使用时须遵守其条款。</span></footer>
+<script>
+  (function () {
+    var root = document.documentElement;
+    function setLang(l, keep) {
+      root.setAttribute('data-lang', l);
+      root.setAttribute('lang', l === 'zh' ? 'zh-CN' : 'en');
+      document.querySelectorAll('.lang button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-set') === l)); });
+      if (keep) { try { localStorage.setItem('fasionad-lang', l); } catch (e) {} }
+    }
+    var q = new URLSearchParams(location.search).get('lang'), saved = null;
+    try { saved = localStorage.getItem('fasionad-lang'); } catch (e) {}
+    var guess = (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+    setLang(q === 'zh' || q === 'en' ? q : (saved === 'zh' || saved === 'en' ? saved : guess));
+    document.querySelectorAll('.lang button').forEach(function (x) { x.addEventListener('click', function () { setLang(x.getAttribute('data-set'), true); }); });
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    function select(t) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(t); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (k) { var n = tabs[(i + k + tabs.length) % tabs.length]; select(n); n.focus(); }
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(function (x) {
+      x.addEventListener('click', function () {
+        navigator.clipboard.writeText(document.getElementById(x.getAttribute('data-copy')).textContent).then(function () {
+          var s = x.querySelectorAll('span'), old = [s[0].textContent, s[1].textContent];
+          s[0].textContent = 'Copied'; s[1].textContent = '已复制';
+          setTimeout(function () { s[0].textContent = old[0]; s[1].textContent = old[1]; }, 1500);
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
