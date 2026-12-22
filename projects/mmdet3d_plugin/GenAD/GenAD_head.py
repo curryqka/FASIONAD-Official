@@ -524,6 +524,7 @@ class GenADHead(DETRHead):
                 gt_labels_3d=None,
                 gt_attr_labels=None,
                 ego_fut_trajs=None,
+                feedback=None,
                 ):
         """Forward function.
         Args:
@@ -786,15 +787,14 @@ class GenADHead(DETRHead):
             ego_query_hs = states_hs[:, :, self.agent_dim * self.fut_mode, :].unsqueeze(1).permute(0, 2, 1, 3)
             motion_query_hs = states_hs[:, :, 0:self.agent_dim * self.fut_mode, :]
             motion_query_hs = motion_query_hs.reshape(self.fut_ts, batch_size, -1, self.fut_ts, motion_query_hs.shape[-1])
-            ego_fut_trajs_list = []
             motion_fut_trajs_list = []
             for i in range(self.fut_ts):
-                outputs_ego_trajs = self.ego_fut_decoder(ego_query_hs[i]).reshape(batch_size, self.ego_fut_mode, 2)
-                ego_fut_trajs_list.append(outputs_ego_trajs)
                 outputs_agent_trajs = self.traj_branches[0](motion_query_hs[i])
                 motion_fut_trajs_list.append(outputs_agent_trajs)
 
-            ego_trajs = torch.stack(ego_fut_trajs_list, dim=2)
+            ego_outs = self.decode_ego(
+                ego_query_hs, states_hs[:, :, :self.agent_dim * self.fut_mode],
+                current_states, feedback)
             agent_trajs = torch.stack(motion_fut_trajs_list, dim=3)
             agent_trajs = agent_trajs.reshape(batch_size, 1, self.agent_dim, self.fut_mode, -1)
 
@@ -837,11 +837,27 @@ class GenADHead(DETRHead):
             'map_enc_cls_scores': None,
             'map_enc_bbox_preds': None,
             'map_enc_pts_preds': None,
-            'ego_fut_preds': ego_trajs,
             'loss_vae_gen': distribution_comp,
+            **ego_outs,
         }
 
         return outs
+
+    def decode_ego(self, ego_states, agent_states, current_states, feedback):
+        """Decode the ego plan. Extension point for planners built on GenAD.
+
+        Args:
+            ego_states (Tensor): [fut_ts, B, 1, C]
+            agent_states (Tensor): [fut_ts, B, num_agent * fut_mode, C]
+            current_states (Tensor): [B, num_agent * fut_mode + 1, C / 2]
+            feedback (dict | None): unused here
+        Returns:
+            dict: entries added to the output of :meth:`forward`;
+                ``ego_fut_preds`` has shape [B, ego_fut_mode, fut_ts, 2]
+        """
+        trajs = self.ego_fut_decoder(ego_states.squeeze(2))
+        trajs = trajs.view(*trajs.shape[:2], self.ego_fut_mode, 2)
+        return dict(ego_fut_preds=trajs.permute(1, 2, 0, 3))
 
     def map_transform_box(self, pts, y_first=False):
         """

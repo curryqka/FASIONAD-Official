@@ -120,7 +120,8 @@ class GenAD(MVXTwoStageDetector):
                           ego_fut_masks=None,
                           ego_fut_cmd=None,
                           ego_lcf_feat=None,
-                          gt_attr_labels=None):
+                          gt_attr_labels=None,
+                          feedback=None):
         """Forward function'
         Args:
             pts_feats (list[torch.Tensor]): Features of point cloud branch
@@ -139,12 +140,14 @@ class GenAD(MVXTwoStageDetector):
         outs = self.pts_bbox_head(pts_feats, img_metas, prev_bev,
                                   ego_his_trajs=ego_his_trajs, ego_lcf_feat=ego_lcf_feat,
                                   gt_labels_3d=gt_labels_3d, gt_attr_labels=gt_attr_labels,
-                                  ego_fut_trajs=ego_fut_trajs)
+                                  ego_fut_trajs=ego_fut_trajs, feedback=feedback)
         loss_inputs = [
             gt_bboxes_3d, gt_labels_3d, map_gt_bboxes_3d, map_gt_labels_3d,
             outs, ego_fut_trajs, ego_fut_masks, ego_fut_cmd, gt_attr_labels,
         ]
-        losses = self.pts_bbox_head.loss(*loss_inputs, img_metas=img_metas)
+        loss_kwargs = {} if feedback is None else dict(feedback=feedback)
+        losses = self.pts_bbox_head.loss(*loss_inputs, img_metas=img_metas,
+                                         **loss_kwargs)
         return losses
 
     def forward_dummy(self, img):
@@ -207,7 +210,8 @@ class GenAD(MVXTwoStageDetector):
                       ego_fut_masks=None,
                       ego_fut_cmd=None,
                       ego_lcf_feat=None,
-                      gt_attr_labels=None
+                      gt_attr_labels=None,
+                      feedback=None
                       ):
         """Forward training function.
         Args:
@@ -250,7 +254,8 @@ class GenAD(MVXTwoStageDetector):
                                             gt_bboxes_ignore, map_gt_bboxes_ignore, prev_bev,
                                             ego_his_trajs=ego_his_trajs, ego_fut_trajs=ego_fut_trajs,
                                             ego_fut_masks=ego_fut_masks, ego_fut_cmd=ego_fut_cmd,
-                                            ego_lcf_feat=ego_lcf_feat, gt_attr_labels=gt_attr_labels)
+                                            ego_lcf_feat=ego_lcf_feat, gt_attr_labels=gt_attr_labels,
+                                            feedback=feedback)
 
         losses.update(losses_pts)
         return losses
@@ -329,6 +334,7 @@ class GenAD(MVXTwoStageDetector):
         ego_fut_cmd=None,
         ego_lcf_feat=None,
         gt_attr_labels=None,
+        feedback=None,
         **kwargs
     ):
         """Test function without augmentaiton."""
@@ -348,6 +354,7 @@ class GenAD(MVXTwoStageDetector):
             ego_fut_cmd=ego_fut_cmd,
             ego_lcf_feat=ego_lcf_feat,
             gt_attr_labels=gt_attr_labels,
+            feedback=feedback,
         )
         for result_dict, pts_bbox in zip(bbox_list, bbox_pts):
             result_dict['pts_bbox'] = pts_bbox
@@ -370,6 +377,7 @@ class GenAD(MVXTwoStageDetector):
         ego_fut_cmd=None,
         ego_lcf_feat=None,
         gt_attr_labels=None,
+        feedback=None,
     ):
         """Test function"""
         mapped_class_names = [
@@ -380,7 +388,8 @@ class GenAD(MVXTwoStageDetector):
 
 
         outs = self.pts_bbox_head(x, img_metas, prev_bev=prev_bev,
-                                  ego_his_trajs=ego_his_trajs, ego_lcf_feat=ego_lcf_feat)
+                                  ego_his_trajs=ego_his_trajs, ego_lcf_feat=ego_lcf_feat,
+                                  feedback=feedback)
         bbox_list = self.pts_bbox_head.get_bboxes(outs, img_metas, rescale=rescale)
 
         bbox_results = []
@@ -436,8 +445,12 @@ class GenAD(MVXTwoStageDetector):
                 fut_valid_flag = fut_valid_flag
             )
             metric_dict.update(metric_dict_planner_stp3)
+            self.update_plan_result(outs, ego_fut_cmd_idx, bbox_results[0], metric_dict)
 
         return outs['bev_embed'], bbox_results, metric_dict
+
+    def update_plan_result(self, outs, cmd_idx, bbox_result, metric_dict):
+        """Add planner-specific results. Extension point, empty for GenAD."""
 
     def map_pred2result(self, bboxes, scores, labels, pts, attrs=None):
         """Convert detection results to a list of numpy arrays.
