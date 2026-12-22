@@ -185,3 +185,15 @@ def test_inference_and_switch():
     assert metrics['slow_needed_rate'] == 1
     assert metrics['slow_used_rate'] == 0
     assert torch.equal(missing['ego_fut_preds'], fast['ego_fut_preds'])
+
+
+@pytest.mark.parametrize('name', ['GenAD/GenAD_config',
+                                  'FASIONAD/fasionad_fast'])
+def test_inference_without_feedback(name):
+    model = build(name).eval()
+    with torch.no_grad():
+        result = model(return_loss=False, **test_inputs())[0]
+    assert result['pts_bbox']['ego_fut_preds'].shape == (3, T, 2)
+    assert np.isfinite(float(result['metric_results']['plan_L2_3s']))
+    if 'FASIONAD' in name:
+        assert result['metric_results']['slow_used_rate'] == 0
