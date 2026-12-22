@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+.env
+/data/
+/ckpts/
+/work_dirs/
+/outputs/
+/test/
+*.pkl
+*.pth
