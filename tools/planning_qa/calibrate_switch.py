@@ -11,17 +11,20 @@ def calibrate(reward, uncertainty, slow_rate, iterations=50):
     A sample needs the slow system if ``reward <= reward_thr`` or
     ``uncertainty >= uncertainty_thr``.
     """
-    low, high = 0.0, slow_rate
-    for _ in range(iterations):
-        q = (low + high) / 2
+    def switch(q):
         reward_thr = np.quantile(reward, q)
         uncertainty_thr = np.quantile(uncertainty, 1 - q)
         slow = (reward <= reward_thr) | (uncertainty >= uncertainty_thr)
-        if slow.mean() > slow_rate:
+        return float(reward_thr), float(uncertainty_thr), float(slow.mean())
+
+    low, high = 0.0, slow_rate
+    for _ in range(iterations):
+        q = (low + high) / 2
+        if switch(q)[2] > slow_rate:
             high = q
         else:
             low = q
-    return float(reward_thr), float(uncertainty_thr), float(slow.mean())
+    return switch(low)
 
 
 def main():
