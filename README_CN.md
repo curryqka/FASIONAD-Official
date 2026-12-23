@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-[项目网页](https://curryqka.github.io/FASIONAD-Official/?lang=zh) · [FASIONAD（arXiv 2411.18013）](https://arxiv.org/abs/2411.18013) · [FASIONAD++（arXiv 2503.08162）](https://arxiv.org/abs/2503.08162)
+[项目网页](https://curryqka.github.io/FASIONAD-Official/?lang=zh) · [FASIONAD（ICRA 2026）](https://doi.org/10.1109/ICRA57385.2026.11696634) · [FASIONAD（arXiv 2411.18013）](https://arxiv.org/abs/2411.18013) · [FASIONAD++（arXiv 2503.08162）](https://arxiv.org/abs/2503.08162)
 
 FASIONAD 是一个快慢结合的自动驾驶规划器。快系统是端到端网络，每一帧都做规划。慢系统是视觉语言模型（VLM），只在快系统的规划奖励偏低或不确定性偏高时才调用。慢系统的回答以规划状态和高层动作的形式反馈给规划器。
 
@@ -170,6 +170,8 @@ tools/planning_qa/                 提示生成、VLM 调用、阈值标定
 
 ## 与论文的差异
 
+本节对照的是两篇 arXiv 论文。
+
 已改正的研究代码错误：
 
 - 奖励标签实际是代价，选轨迹时却取最大值，而且同一场景的所有候选共用一个标签。现在的标签是负代价，并对每条候选分别计算。
@@ -190,6 +192,15 @@ FASIONAD 论文把损失平衡系数都设为 1。这里奖励损失的权重为
 ## 引用
 
 ```bibtex
+@inproceedings{luo2026fasionad,
+  title={FASIONAD: Adaptive Uncertainty-Gated Fast--Slow Fusion Framework for Safe Autonomous Driving},
+  author={Luo, Ziang and Jiang, Sicong and Qian, Kangan and Huang, Zilin and Zhu, Tianze and Jiao, Siwen and Miao, Jinyu and Fu, Zheng and Zhong, Yang and Wang, Yunlong and Ye, Hao and Yang, Mengmeng and Jiang, Kun and Yang, Diange},
+  booktitle={2026 IEEE International Conference on Robotics and Automation (ICRA)},
+  pages={2330--2337},
+  year={2026},
+  doi={10.1109/ICRA57385.2026.11696634}
+}
+
 @article{qian2024fasionad,
   title={FASIONAD: FAst and Slow FusION Thinking Systems for Human-Like Autonomous Driving with Adaptive Feedback},
   author={Qian, Kangan and Ma, Zhikun and He, Yangfan and Luo, Ziang and Shi, Tianyu and Zhu, Tianze and Li, Jiayin and Wang, Jianhui and Chen, Ziyu and He, Xiao and Shi, Yining and Fu, Zheng and Jiao, Xinyu and Jiang, Kun and Yang, Diange and Matsumaru, Takafumi},

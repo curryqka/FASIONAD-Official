@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README_CN.md)
 
-[Project page](https://curryqka.github.io/FASIONAD-Official/) · [FASIONAD (arXiv 2411.18013)](https://arxiv.org/abs/2411.18013) · [FASIONAD++ (arXiv 2503.08162)](https://arxiv.org/abs/2503.08162)
+[Project page](https://curryqka.github.io/FASIONAD-Official/) · [FASIONAD (ICRA 2026)](https://doi.org/10.1109/ICRA57385.2026.11696634) · [FASIONAD (arXiv 2411.18013)](https://arxiv.org/abs/2411.18013) · [FASIONAD++ (arXiv 2503.08162)](https://arxiv.org/abs/2503.08162)
 
 FASIONAD is a fast and slow planner for autonomous driving. A fast end-to-end
 network plans every frame. A vision–language model (VLM), the slow system, is
@@ -203,6 +203,8 @@ the outputs of the original code up to floating-point rounding.
 
 ## Differences from the papers
 
+This section compares the code with the two arXiv papers.
+
 Errors in the research code that are corrected here:
 
 - The reward label was a cost, yet the candidate with the largest value was
@@ -232,6 +234,15 @@ weight 0.2 and the KL loss 0.001; both are set in the configuration files.
 ## Citation
 
 ```bibtex
+@inproceedings{luo2026fasionad,
+  title={FASIONAD: Adaptive Uncertainty-Gated Fast--Slow Fusion Framework for Safe Autonomous Driving},
+  author={Luo, Ziang and Jiang, Sicong and Qian, Kangan and Huang, Zilin and Zhu, Tianze and Jiao, Siwen and Miao, Jinyu and Fu, Zheng and Zhong, Yang and Wang, Yunlong and Ye, Hao and Yang, Mengmeng and Jiang, Kun and Yang, Diange},
+  booktitle={2026 IEEE International Conference on Robotics and Automation (ICRA)},
+  pages={2330--2337},
+  year={2026},
+  doi={10.1109/ICRA57385.2026.11696634}
+}
+
 @article{qian2024fasionad,
   title={FASIONAD: FAst and Slow FusION Thinking Systems for Human-Like Autonomous Driving with Adaptive Feedback},
   author={Qian, Kangan and Ma, Zhikun and He, Yangfan and Luo, Ziang and Shi, Tianyu and Zhu, Tianze and Li, Jiayin and Wang, Jianhui and Chen, Ziyu and He, Xiao and Shi, Yining and Fu, Zheng and Jiao, Xinyu and Jiang, Kun and Yang, Diange and Matsumaru, Takafumi},
