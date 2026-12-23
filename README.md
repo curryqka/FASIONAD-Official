@@ -45,16 +45,16 @@ The Bench2Drive code is left out because it modifies
 
 ## Results reported in the papers
 
-Open-loop planning on the nuScenes validation set (FASIONAD++, Table I).
-\* uses ego status as input.
+Open-loop planning on the nuScenes validation set (ICRA 2026, Table I).
+\* uses ego status as input. The FPS of FASIONAD was measured on one RTX 4090.
 
 | Method | L2 1s | L2 2s | L2 3s | L2 avg (m) | Col. 1s | Col. 2s | Col. 3s | Col. avg (%) | FPS |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | VAD-Base | 0.54 | 1.15 | 1.98 | 1.22 | 0.04 | 0.39 | 1.17 | 0.53 | 3.6 |
-| FASIONAD w/ VAD-Base | 0.41 | 0.95 | 1.62 | 0.99 | 0.03 | 0.15 | 0.62 | 0.27 | 3.9 |
+| FASIONAD w/ VAD-Base | 0.41 | 0.95 | 1.62 | 0.99 | 0.03 | 0.15 | 0.62 | 0.27 | 3.2 |
 | GenAD | 0.25 | 0.68 | 1.30 | 0.74 | 0.05 | 0.17 | 0.53 | 0.25 | 6.7 |
-| **FASIONAD w/ GenAD** | **0.19** | **0.62** | **1.25** | **0.69** | **0.02** | **0.09** | **0.44** | **0.18** | 7.0 |
-| **FASIONAD\* w/ GenAD** | 0.13 | 0.26 | 0.45 | 0.28 | 0.05 | 0.08 | 0.15 | 0.09 | 7.1 |
+| **FASIONAD w/ GenAD** | **0.19** | **0.62** | **1.25** | **0.69** | **0.02** | **0.09** | **0.44** | **0.18** | 5.8 |
+| **FASIONAD\* w/ GenAD** | 0.13 | 0.26 | 0.45 | 0.28 | 0.05 | 0.08 | 0.15 | 0.09 | 5.8 |
 
 The other tables are on the [project page](https://curryqka.github.io/FASIONAD-Official/).
 
@@ -203,7 +203,7 @@ the outputs of the original code up to floating-point rounding.
 
 ## Differences from the papers
 
-This section compares the code with the two arXiv papers.
+This section compares the code with the ICRA 2026 paper and the two arXiv papers.
 
 Errors in the research code that are corrected here:
 
